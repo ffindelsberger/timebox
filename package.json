@@ -1,0 +1,29 @@
+{
+  "name": "obsidian-timebox",
+  "version": "0.1.0",
+  "description": "Plan your day in time boxes. Everything you write under a time box belongs to it.",
+  "main": "main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "node esbuild.config.mjs production",
+    "typecheck": "tsc --noEmit && svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@tsconfig/svelte": "^5.0.9",
+    "@types/node": "^26.6.6",
+    "builtin-modules": "^5.5.0",
+    "esbuild": "^0.28.2",
+    "esbuild-svelte": "^0.9.5",
+    "obsidian": "^1.14.4",
+    "svelte": "^5.57.3",
+    "svelte-check": "^4.7.8",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.0"
+  },
+  "dependencies": {
+    "obsidian-daily-notes-interface": "^0.9.5"
+  }
+}

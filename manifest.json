@@ -1,0 +1,9 @@
+{
+  "id": "timebox",
+  "name": "Timebox",
+  "version": "0.1.0",
+  "minAppVersion": "1.7.2",
+  "description": "Plan your day in time boxes. Notes, tasks and everything else you write under a time box belong to it.",
+  "author": "Florian Findelsberger",
+  "isDesktopOnly": false
+}

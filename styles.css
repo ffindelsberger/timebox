@@ -1,0 +1,280 @@
+.workspace-leaf-content .view-content.timebox-view {
+  padding: 0;
+  overflow: hidden;
+}
+
+.timebox-planner {
+  --timebox-ruler-width: 44px;
+  --timebox-accent: var(--interactive-accent);
+  --timebox-now-color: #10b981;
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.timebox-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--size-4-2);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.timebox-toolbar-group,
+.timebox-mode-switch {
+  display: flex;
+  gap: var(--size-2-1);
+  align-items: center;
+}
+
+.timebox-toolbar button {
+  height: auto;
+  padding: var(--size-2-2) var(--size-4-2);
+  font-size: var(--font-ui-small);
+}
+
+.timebox-toolbar .timebox-toolbar-title {
+  background: none;
+  box-shadow: none;
+  font-weight: var(--font-semibold);
+}
+
+.timebox-mode-switch button.is-active {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.timebox-scroller {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.timebox-day-headers {
+  position: sticky;
+  z-index: 4;
+  top: 0;
+  display: flex;
+  background-color: var(--background-primary);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.timebox-ruler-spacer {
+  flex: 0 0 var(--timebox-ruler-width);
+}
+
+.timebox-day-headers .timebox-day-header {
+  flex: 1 1 0;
+  min-width: 0;
+  height: auto;
+  padding: var(--size-2-2) 0;
+  display: flex;
+  gap: var(--size-2-2);
+  justify-content: center;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.timebox-day-header.is-today {
+  color: var(--timebox-accent);
+  font-weight: var(--font-bold);
+}
+
+.timebox-grid {
+  position: relative;
+  display: flex;
+}
+
+.timebox-ruler {
+  position: relative;
+  flex: 0 0 var(--timebox-ruler-width);
+  border-right: 1px solid var(--background-modifier-border);
+}
+
+.timebox-hour-label {
+  position: absolute;
+  right: var(--size-2-3);
+  transform: translateY(-50%);
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.timebox-hour-label:first-child {
+  transform: none;
+}
+
+.timebox-column {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  cursor: crosshair;
+}
+
+.timebox-column + .timebox-column {
+  border-left: 1px solid var(--background-modifier-border);
+}
+
+.is-week .timebox-column.is-today {
+  background-color: color-mix(in srgb, var(--timebox-accent) 4%, transparent);
+}
+
+.timebox-hour-line {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-top: 1px solid var(--background-modifier-border);
+  pointer-events: none;
+}
+
+.timebox-card,
+.timebox-draft {
+  position: absolute;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 2px var(--size-4-1) 2px var(--size-4-2);
+  border-left: 4px solid var(--timebox-accent);
+  box-shadow: 0 0 0 1px var(--background-primary);
+  border-radius: var(--radius-s);
+  background-color: color-mix(in srgb, var(--timebox-accent) 16%, var(--background-primary));
+  font-size: var(--font-ui-small);
+  line-height: var(--line-height-tight);
+}
+
+.timebox-card {
+  display: flex;
+  flex-direction: column;
+  cursor: grab;
+  user-select: none;
+}
+
+.timebox-card:hover {
+  background-color: color-mix(in srgb, var(--timebox-accent) 24%, var(--background-primary));
+}
+
+.timebox-card.is-past {
+  border-left-color: var(--text-faint);
+  background-color: var(--background-secondary);
+  color: var(--text-muted);
+}
+
+.timebox-card.is-done .timebox-card-title {
+  text-decoration: line-through;
+}
+
+.timebox-card.is-ghost {
+  opacity: 0.35;
+}
+
+.timebox-draft {
+  z-index: 3;
+  right: 0;
+  left: 0;
+  pointer-events: none;
+  outline: 1px dashed var(--timebox-accent);
+  background-color: color-mix(in srgb, var(--timebox-accent) 30%, var(--background-primary));
+}
+
+.timebox-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--size-4-1);
+  align-items: baseline;
+}
+
+.timebox-card.is-compact .timebox-card-header {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.timebox-card-time {
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-variant-numeric: tabular-nums;
+}
+
+.timebox-card-title {
+  font-weight: var(--font-semibold);
+}
+
+.timebox-card-title p {
+  display: inline;
+  margin: 0;
+}
+
+.timebox-card-tag {
+  color: var(--tag-color);
+  font-size: var(--font-ui-smaller);
+}
+
+/* Content longer than the time box can be scrolled inside the card. */
+.timebox-card-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  margin-top: var(--size-2-1);
+  user-select: text;
+  cursor: default;
+}
+
+.timebox-card-content :is(h1, h2, h3, h4, h5, h6) {
+  margin-block: var(--size-2-2) 0;
+  font-size: var(--font-ui-small);
+}
+
+.timebox-card-content > :first-child {
+  margin-top: 0;
+}
+
+.timebox-card-content p,
+.timebox-card-content ul,
+.timebox-card-content ol,
+.timebox-card-content blockquote {
+  margin-block: var(--size-2-1);
+}
+
+.timebox-resize-handle {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  left: 0;
+  height: 6px;
+  cursor: ns-resize;
+}
+
+.timebox-resize-handle.is-start {
+  top: 0;
+}
+
+.timebox-resize-handle.is-end {
+  bottom: 0;
+}
+
+.timebox-now-line {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  left: 0;
+  height: 2px;
+  pointer-events: none;
+  background-color: var(--timebox-now-color);
+}
+
+.timebox-now-line::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--timebox-now-color);
+}
