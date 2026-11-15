@@ -230,6 +230,11 @@
   font-size: var(--font-ui-small);
 }
 
+/* The theme pulls checkboxes to the left of the list; keep them inside the card. */
+.timebox-card-content > :is(ul, ol) {
+  padding-inline-start: var(--size-4-2);
+}
+
 .timebox-card-content > :first-child {
   margin-top: 0;
 }
