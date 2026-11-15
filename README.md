@@ -42,6 +42,9 @@ In both views you can:
 When a box changes its time, the plugin moves the whole block in the note so
 the planner stays in chronological order.
 
+In the editor of a daily note, every time box is shown as a card, so you can
+see where it starts and ends. The note itself stays plain markdown.
+
 ## Time box format
 
 Time boxes are read from the section below the planner heading (default

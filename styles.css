@@ -283,3 +283,30 @@
   border-radius: 50%;
   background-color: var(--timebox-now-color);
 }
+
+/* Time boxes in the editor of a daily note are shown as cards. */
+.markdown-source-view.mod-cm6 .cm-line.timebox-line {
+  --timebox-card-background: var(--background-secondary);
+
+  background-color: var(--timebox-card-background);
+  box-shadow:
+    -14px 0 0 var(--timebox-card-background),
+    14px 0 0 var(--timebox-card-background);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.timebox-line-start {
+  padding-top: 6px;
+  font-weight: var(--font-semibold);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.timebox-line-end {
+  padding-bottom: 6px;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.timebox-line-end + .cm-line.timebox-line-start {
+  border-top: 3px solid var(--background-primary);
+}
+
+.markdown-source-view.mod-cm6 .timebox-time {
+  color: var(--interactive-accent);
+}

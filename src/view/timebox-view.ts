@@ -71,7 +71,7 @@ export class TimeboxView extends ItemView {
       props: {
         controller: this.controller,
         initialMode: this.mode,
-        initialDay: today(),
+        initialDay: this.getActiveDailyNoteDay() ?? today(),
         onStateChange: ({ mode }: { mode: PlannerMode }) => {
           if (mode === this.mode) return;
           this.mode = mode;
@@ -79,6 +79,11 @@ export class TimeboxView extends ItemView {
         },
       },
     }) as PlannerExports;
+  }
+
+  private getActiveDailyNoteDay(): string | null {
+    const file = this.app.workspace.getActiveFile();
+    return file ? getDayOfDailyNote(file) : null;
   }
 
   private async unmountPlanner() {
