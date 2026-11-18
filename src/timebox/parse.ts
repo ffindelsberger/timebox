@@ -50,6 +50,9 @@ const time = String.raw`(?:[01]?\d|2[0-4])[:.][0-5]\d`;
 const timeRange = String.raw`(?<start>${time})(?:\s*[-–—]\s*(?<end>${time}))?(?=\s|$)`;
 const leadingTags = String.raw`(?<tags>(?:#[^\s#]+\s+)*)`;
 
+/** Finds a time range in rendered text, where the markdown around it is gone. */
+export const timeRangeInTextRegExp = new RegExp(String.raw`${time}(?:\s*[-–—]\s*${time})?`);
+
 const listTimeBoxRegExp = new RegExp(
   String.raw`^(?<marker>[-*+])\s+(?:\[(?<status>.)\]\s+)?${leadingTags}${timeRange}\s*(?<title>.*)$`,
   "d",

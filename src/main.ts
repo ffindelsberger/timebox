@@ -1,9 +1,10 @@
-import { Plugin, type TAbstractFile } from "obsidian";
+import { Plugin, TFile, type TAbstractFile } from "obsidian";
 import { writable } from "svelte/store";
 
 import { TimeboxController } from "./controller";
 import { DayPlanStore, isMarkdownFile } from "./day-plan-store";
 import { timeboxLines } from "./editor/timebox-lines";
+import { createTimeboxCardsPostProcessor } from "./reading/timebox-cards";
 import { DEFAULT_SETTINGS, TimeboxSettingTab, type TimeboxSettings } from "./settings";
 import { TimeboxView, VIEW_TYPE_TIMEBOX, type PlannerMode } from "./view/timebox-view";
 
@@ -21,6 +22,15 @@ export default class TimeboxPlugin extends Plugin {
     this.registerView(VIEW_TYPE_TIMEBOX, (leaf) => new TimeboxView(leaf, controller));
     this.addSettingTab(new TimeboxSettingTab(this.app, this));
     this.registerEditorExtension(timeboxLines(() => this.settings));
+    this.registerMarkdownPostProcessor(
+      createTimeboxCardsPostProcessor(
+        () => this.settings,
+        (path) => {
+          const file = this.app.vault.getAbstractFileByPath(path);
+          return file instanceof TFile ? file : null;
+        },
+      ),
+    );
 
     const handleChange = (file: TAbstractFile) => {
       if (isMarkdownFile(file)) this.store.handleFileChange(file);

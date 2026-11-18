@@ -320,3 +320,77 @@
 .markdown-source-view.mod-cm6 .timebox-time {
   color: var(--interactive-accent);
 }
+
+/* Time boxes in reading view of a daily note are shown as cards as well. */
+.markdown-rendered .timebox-card-part {
+  --timebox-card-background: var(--background-secondary);
+  --timebox-card-padding: 14px;
+
+  background-color: var(--timebox-card-background);
+  box-shadow:
+    calc(-1 * var(--timebox-card-padding)) 0 0 var(--timebox-card-background),
+    var(--timebox-card-padding) 0 0 var(--timebox-card-background);
+}
+
+/* Blocks sit apart with margins; inside a card the gap is filled by padding instead. */
+.markdown-preview-section > .timebox-card-part > :first-child {
+  margin-top: 0;
+}
+
+.markdown-preview-section > .timebox-card-part > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown-preview-section > .timebox-card-part:not(.timebox-card-end) {
+  padding-bottom: var(--p-spacing);
+}
+
+.markdown-rendered .timebox-card-start {
+  padding-top: 6px;
+}
+
+.markdown-rendered .timebox-card-end {
+  padding-bottom: 6px;
+}
+
+/* A list holding time box lines: the cards are on its items, so the list itself takes no space. */
+.markdown-preview-section > div:has(> ul > li.timebox-card-part) > ul,
+.markdown-preview-section > div:has(> ol > li.timebox-card-part) > ol {
+  margin-block: 0;
+}
+
+/* List items are indented with a margin; turning it into padding lets the card start at the text edge. */
+.markdown-rendered li.timebox-card-part {
+  margin-inline-start: 0;
+  padding-inline-start: 3ch;
+}
+
+.markdown-rendered .timebox-card-start::first-line {
+  font-weight: var(--font-semibold);
+}
+
+/* The last item of a list continues the card into the next block. */
+.markdown-preview-section > div > :is(ul, ol) > li.timebox-card-part:not(.timebox-card-end):last-child {
+  padding-bottom: var(--p-spacing);
+}
+
+/* Gap between two cards that follow each other directly. */
+.markdown-preview-section > .timebox-card-end + .timebox-card-start,
+.markdown-preview-section > div:has(> :is(ul, ol) > li.timebox-card-end:last-child) + .timebox-card-start {
+  border-top: 3px solid var(--background-primary);
+}
+
+.markdown-rendered li.timebox-card-end + li.timebox-card-start::before,
+.markdown-preview-section > .timebox-card-end + div > :is(ul, ol) > li.timebox-card-start:first-child::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--timebox-card-padding));
+  right: calc(-1 * var(--timebox-card-padding));
+  border-top: 3px solid var(--background-primary);
+}
+
+.markdown-rendered .timebox-time {
+  color: var(--interactive-accent);
+}
+
