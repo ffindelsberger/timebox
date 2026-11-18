@@ -303,8 +303,18 @@
   padding-bottom: 6px;
 }
 
-.markdown-source-view.mod-cm6 .cm-line.timebox-line-end + .cm-line.timebox-line-start {
+.markdown-source-view.mod-cm6 .cm-line.timebox-line-end + .cm-line.timebox-line-start,
+.markdown-source-view.mod-cm6 .cm-embed-block + .cm-line.timebox-line-start {
   border-top: 3px solid var(--background-primary);
+}
+
+/* Callouts, tables and embeds are drawn as separate blocks between the lines.
+   Inside a time box they get the card background as well. */
+.markdown-source-view.mod-cm6 .cm-line.timebox-line:not(.timebox-line-end) + .cm-embed-block {
+  background-color: var(--background-secondary);
+  box-shadow:
+    -14px 0 0 var(--background-secondary),
+    14px 0 0 var(--background-secondary);
 }
 
 .markdown-source-view.mod-cm6 .timebox-time {
